@@ -55,7 +55,7 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
             {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
           </button>
           <a
-            href={`https://wa.me/558185402833?text=${encodeURIComponent("Olá! Quero solicitar um manto, pode enviar o catálogo ?")}`}
+            href="https://wa.me/558185402833"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-whatsapp"
