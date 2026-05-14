@@ -32,7 +32,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
  
     const shirtName = shirt.team || shirt.title || "Camisa de Time";
     const isConsulting = shirt.price === 0 || shirtName.toLowerCase().includes("retro");
-    const formattedPrice = isConsulting ? "Consultar" : `R$ ${(shirt.price || 169.90).toFixed(2).replace(".", ",")}`;
+     const formattedPrice = isConsulting ? "Consultar" : `R$ ${(shirt.price || 139.9).toFixed(2).replace(".", ",")}`;
 
   return (
     <>
