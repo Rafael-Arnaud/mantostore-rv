@@ -14,16 +14,27 @@ const versions = {
       { icon: "🧵", title: "Tecido", description: "Confortável e durável." },
     ],
   },
-  jogador: {
-    label: "⚡ Versão Jogador",
-    image: JOGADOR_IMAGE,
-    features: [
-      { icon: "🛡️", title: "Escudo", description: "Emborrachado/Silkado (Mais leve, não incomoda no peito)." },
-      { icon: "👕", title: "Modelagem", description: "Slim Fit (Corte atlético, mais justo ao corpo)." },
-      { icon: "🧵", title: "Tecido", description: "Alta tecnologia, respirável e ultraleve (Feito para performance)." },
-    ],
-  },
-};
+   jogador: {
+     label: "⚡ Versão Jogador",
+     image: JOGADOR_IMAGE,
+     bgLabel: "CAMISA MODELO JOGADOR",
+     features: [
+       { icon: "🛡️", title: "Escudo", description: "Emborrachado/Silkado (Mais leve, não incomoda no peito)." },
+       { icon: "👕", title: "Modelagem", description: "Slim Fit (Corte atlético, mais justo ao corpo)." },
+       { icon: "🧵", title: "Tecido", description: "Alta tecnologia, respirável e ultraleve (Feito para performance)." },
+     ],
+   },
+   torcedor: {
+     label: "🏟️ Versão Torcedor",
+     image: TORCEDOR_IMAGE,
+     bgLabel: "CAMISA MODELO TORCEDOR",
+     features: [
+       { icon: "🛡️", title: "Escudo", description: "Bordado clássico e resistente." },
+       { icon: "👕", title: "Modelagem", description: "Padrão/Reta (Ideal para o dia a dia)." },
+       { icon: "🧵", title: "Tecido", description: "Confortável e durável." },
+     ],
+   },
+ };
 
  const ModelComparison = () => {
    const [activeVersion, setActiveVersion] = useState<"torcedor" | "jogador">("torcedor");
@@ -51,7 +62,12 @@ const versions = {
              }`}
              onClick={() => setActiveVersion(key as "torcedor" | "jogador")}
            >
-             <div className="relative aspect-[4/5] overflow-hidden">
+              <div className="relative aspect-[4/5] overflow-hidden flex items-center justify-center">
+                <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-20 overflow-hidden">
+                  <span className="text-4xl md:text-6xl font-heading font-black text-white/40 whitespace-nowrap rotate-[-35deg] uppercase tracking-tighter scale-150">
+                    {(version as any).bgLabel}
+                  </span>
+                </div>
                <motion.img
                  src={version.image}
                  alt={version.label}
