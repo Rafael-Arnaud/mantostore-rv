@@ -25,113 +25,77 @@ const versions = {
   },
 };
 
-const ModelComparison = () => {
-  const [activeVersion, setActiveVersion] = useState<"torcedor" | "jogador">("torcedor");
-
-  return (
-    <section className="container py-16 md:py-24">
-      <div className="bg-[#161616] rounded-3xl overflow-hidden border border-white/5 shadow-2xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-0">
-          {/* Image Section */}
-          <div className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden bg-black/20">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={activeVersion}
-                src={versions[activeVersion].image}
-                alt={versions[activeVersion].label}
-                initial={{ opacity: 0 }}
-                animate={{ 
-                  opacity: 1,
-                  scale: [1, 1.03],
-                }}
-                exit={{ opacity: 0 }}
-                transition={{ 
-                  opacity: { duration: 0.3 },
-                  scale: { duration: 20, repeat: Infinity, repeatType: "reverse", ease: "linear" }
-                }}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            </AnimatePresence>
-          </div>
-
-          {/* Content Section */}
-          <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center text-left">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4 text-white">
-              Diferença de Modelos
-            </h2>
-            <p className="text-muted-foreground mb-8 text-lg">
-              Escolha a versão que melhor se adapta ao seu estilo e necessidade.
-            </p>
-
-            {/* Toggle Switch */}
-            <div className="relative flex p-1 bg-black/60 rounded-full mb-10 w-full max-w-md border border-white/10">
-              <motion.div
-                className="absolute top-1 bottom-1 left-1 rounded-full bg-white shadow-xl"
-                initial={false}
-                animate={{
-                  x: activeVersion === "torcedor" ? "0%" : "100%",
-                }}
-                style={{ width: "calc(50% - 4px)" }}
-                transition={{ type: "spring", stiffness: 400, damping: 35 }}
-              />
-              <button
-                onClick={() => setActiveVersion("torcedor")}
-                className={`relative z-10 flex-1 py-3.5 text-xs md:text-sm font-bold transition-colors duration-300 ${
-                  activeVersion === "torcedor" ? "text-black" : "text-white/60 hover:text-white"
-                }`}
-              >
-                🏟️ Versão Torcedor
-              </button>
-              <button
-                onClick={() => setActiveVersion("jogador")}
-                className={`relative z-10 flex-1 py-3.5 text-xs md:text-sm font-bold transition-colors duration-300 ${
-                  activeVersion === "jogador" ? "text-black" : "text-white/60 hover:text-white"
-                }`}
-              >
-                ⚡ Versão Jogador
-              </button>
-            </div>
-
-            {/* Features List */}
-            <div className="space-y-6">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeVersion}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
-                  className="space-y-6"
-                >
-                  {versions[activeVersion].features.map((feature, index) => (
-                    <motion.div 
-                      key={index} 
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex gap-4 items-start group"
-                    >
-                      <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-2xl shrink-0 border border-white/5 group-hover:bg-white/10 transition-colors duration-300">
-                        {feature.icon}
-                      </div>
-                      <div>
-                        <h4 className="text-lg font-bold text-white mb-1">
-                          {feature.title}
-                        </h4>
-                        <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                          {feature.description}
-                        </p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+ const ModelComparison = () => {
+   const [activeVersion, setActiveVersion] = useState<"torcedor" | "jogador">("torcedor");
+ 
+   return (
+     <section id="comparacao" className="container py-16 md:py-24">
+       <div className="text-center mb-12">
+         <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4 text-white">
+           Diferença de Modelos
+         </h2>
+         <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+           Entenda as principais diferenças entre as versões para escolher o seu manto ideal.
+         </p>
+       </div>
+ 
+       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+         {Object.entries(versions).map(([key, version]) => (
+           <motion.div
+             key={key}
+             initial={{ opacity: 0, y: 20 }}
+             whileInView={{ opacity: 1, y: 0 }}
+             viewport={{ once: true }}
+             className={`relative group bg-[#161616] rounded-3xl overflow-hidden border border-white/5 shadow-2xl transition-all duration-500 hover:border-primary/30 ${
+               activeVersion === key ? "ring-2 ring-primary/20" : ""
+             }`}
+             onClick={() => setActiveVersion(key as "torcedor" | "jogador")}
+           >
+             <div className="relative aspect-[4/5] overflow-hidden">
+               <motion.img
+                 src={version.image}
+                 alt={version.label}
+                 animate={{ 
+                   scale: activeVersion === key ? 1.05 : 1,
+                 }}
+                 transition={{ 
+                   scale: { duration: 20, repeat: Infinity, repeatType: "reverse", ease: "linear" }
+                 }}
+                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+               />
+               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+               
+               <div className="absolute bottom-0 left-0 right-0 p-8">
+                 <div className="flex items-center gap-3 mb-4">
+                   <span className="px-4 py-1.5 rounded-full bg-primary text-primary-foreground font-heading text-xs font-bold uppercase tracking-wider">
+                     {version.label}
+                   </span>
+                 </div>
+                 
+                 <div className="space-y-4">
+                   {version.features.map((feature, index) => (
+                     <div key={index} className="flex gap-4 items-start">
+                       <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-xl shrink-0 border border-white/10">
+                         {feature.icon}
+                       </div>
+                       <div>
+                         <h4 className="text-base font-bold text-white mb-0.5">
+                           {feature.title}
+                         </h4>
+                         <p className="text-white/70 text-sm leading-relaxed">
+                           {feature.description}
+                         </p>
+                       </div>
+                     </div>
+                   ))}
+                 </div>
+               </div>
+             </div>
+           </motion.div>
+         ))}
+       </div>
+     </section>
+   );
+ };
 
 export default ModelComparison;
