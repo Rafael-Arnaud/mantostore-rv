@@ -35,7 +35,7 @@
     --input: 216 25% 94%;
     --ring: 43 75% 42%;
 
-     --radius: 1rem;
+    --radius: 0.75rem;
 
     --gold: 43 75% 42%;
     --gold-light: 43 65% 55%;
@@ -87,18 +87,7 @@
     --input: 216 40% 16%;
     --ring: 43 65% 52%;
 
-     --radius: 1rem;
-   .glass {
-     @apply bg-background/60 backdrop-blur-xl border border-white/10;
-   }
-   
-   .glass-dark {
-     @apply bg-black/40 backdrop-blur-2xl border border-white/5;
-   }
-
-   .text-balance {
-     text-wrap: balance;
-   }
+    --radius: 0.75rem;
 
     --gold: 43 65% 52%;
     --gold-light: 43 55% 65%;

@@ -13,11 +13,10 @@ export default {
       },
     },
     extend: {
-       fontFamily: {
-         heading: ["Montserrat", "sans-serif"],
-         body: ["Inter", "sans-serif"],
-         display: ["Montserrat", "sans-serif"],
-       },
+      fontFamily: {
+        heading: ["Montserrat", "sans-serif"],
+        body: ["Inter", "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

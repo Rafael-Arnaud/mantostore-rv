@@ -86,28 +86,29 @@ interface ProductGridProps {
     <section className="py-16 md:py-24" id="camisas">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16 text-center"
+          className="mb-10 text-center"
         >
-          <h2 className="mb-4 font-heading text-4xl font-black uppercase tracking-tighter text-foreground md:text-6xl">
+          <h2 className="mb-3 font-heading text-3xl font-black uppercase tracking-tight text-foreground md:text-4xl">
             Nossa <span className="text-gradient-gold">Coleção</span>
           </h2>
-          <p className="font-body text-lg text-muted-foreground max-w-2xl mx-auto">
-            Explore {totalCount} mantos disponíveis em nosso catálogo completo. Design autêntico, qualidade premium.
+          <p className="font-body text-muted-foreground">
+            Explore {totalCount} mantos disponíveis em nosso catálogo completo
           </p>
         </motion.div>
 
-        <div className="mb-16 flex flex-wrap justify-center gap-4">
+        {/* Category tabs */}
+        <div className="mb-10 flex flex-wrap justify-center gap-3">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.key}
               onClick={() => { setActiveCategory(cat.key); }}
-              className={`rounded-full px-8 py-3 font-heading text-[10px] font-extrabold uppercase tracking-widest transition-all duration-300 ${
+              className={`rounded-full px-6 py-2.5 font-heading text-xs font-bold uppercase tracking-wider transition-all ${
                 activeCategory === cat.key
-                  ? "bg-gradient-gold text-primary-foreground shadow-xl shadow-primary/20 scale-105"
-                  : "bg-white/5 border border-white/10 text-muted-foreground hover:border-primary/50 hover:text-primary hover:bg-white/10"
+                  ? "bg-gradient-gold text-primary-foreground shadow-[var(--shadow-gold)]"
+                  : "border border-gold-subtle text-muted-foreground hover:border-primary hover:text-primary"
               }`}
             >
               {cat.emoji} {cat.label}

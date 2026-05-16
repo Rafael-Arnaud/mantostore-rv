@@ -42,9 +42,9 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
         viewport={{ once: true }}
         transition={{ delay: (index % 4) * 0.1, duration: 0.4 }}
         whileHover={{ y: -6 }}
-        className="group cursor-pointer overflow-hidden rounded-2xl border border-white/5 bg-[#1A1A1A] transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2"
+        className="group cursor-pointer overflow-hidden rounded-xl border border-gold-subtle bg-card transition-all duration-300 hover:border-primary hover:glow-gold"
       >
-        <div className="relative aspect-[3/4] overflow-hidden bg-black/20">
+        <div className="relative aspect-[3/4] overflow-hidden bg-foreground/5">
           {imageError ? (
             <div className="flex h-full items-center justify-center bg-secondary">
               <span className="text-sm text-muted-foreground">Imagem indisponível</span>
@@ -54,10 +54,10 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
               className="h-full w-full cursor-zoom-in overflow-hidden"
               onClick={() => toggleZoom(true)}
             >
-              <motion.img
+              <img
                src={imageUrl}
                alt={shirtName}
-                className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-110"
+                className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                 onError={() => setImageError(true)}
                 loading="lazy"
                 decoding="async"
