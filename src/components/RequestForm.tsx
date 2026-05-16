@@ -179,34 +179,49 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                       Escolha a versão do manto
                     </label>
                     <div className="flex gap-4 pt-2">
-                      <button
-                        onClick={() => {
-                          setFormData({ ...formData, versao: "Jogador" });
-                          nextStep();
-                        }}
-                        className={`flex-1 rounded-xl border p-6 text-center transition-all ${
-                          formData.versao === "Jogador"
-                            ? "border-primary bg-primary/10 text-primary"
-                            : "border-gold-subtle hover:border-primary"
-                        }`}
-                      >
-                        <span className="block font-heading text-lg font-bold">JOGADOR</span>
-                        <span className="text-[10px] text-muted-foreground">Ajuste atlético</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setFormData({ ...formData, versao: "Torcedor" });
-                          nextStep();
-                        }}
-                        className={`flex-1 rounded-xl border p-6 text-center transition-all ${
-                          formData.versao === "Torcedor"
-                            ? "border-primary bg-primary/10 text-primary"
-                            : "border-gold-subtle hover:border-primary"
-                        }`}
-                      >
-                        <span className="block font-heading text-lg font-bold">TORCEDOR</span>
-                        <span className="text-[10px] text-muted-foreground">Corte padrão</span>
-                      </button>
+                       <div className="flex flex-col gap-3 w-full">
+                         <div className="flex gap-4">
+                           <button
+                             onClick={() => {
+                               setFormData({ ...formData, versao: "Jogador" });
+                               nextStep();
+                             }}
+                             className={`flex-1 rounded-xl border p-6 text-center transition-all ${
+                               formData.versao === "Jogador"
+                                 ? "border-primary bg-primary/10 text-primary"
+                                 : "border-gold-subtle hover:border-primary"
+                             }`}
+                           >
+                             <span className="block font-heading text-lg font-bold">JOGADOR</span>
+                             <span className="text-[10px] text-muted-foreground">Ajuste atlético</span>
+                           </button>
+                           <button
+                             onClick={() => {
+                               setFormData({ ...formData, versao: "Torcedor" });
+                               nextStep();
+                             }}
+                             className={`flex-1 rounded-xl border p-6 text-center transition-all ${
+                               formData.versao === "Torcedor"
+                                 ? "border-primary bg-primary/10 text-primary"
+                                 : "border-gold-subtle hover:border-primary"
+                             }`}
+                           >
+                             <span className="block font-heading text-lg font-bold">TORCEDOR</span>
+                             <span className="text-[10px] text-muted-foreground">Corte padrão</span>
+                           </button>
+                         </div>
+                         <button
+                           type="button"
+                           onClick={() => {
+                             onClose();
+                             const el = document.getElementById('comparacao');
+                             if (el) el.scrollIntoView({ behavior: 'smooth' });
+                           }}
+                           className="text-[10px] font-heading font-bold uppercase tracking-widest text-primary/60 hover:text-primary transition-colors text-center"
+                         >
+                           Dúvida na versão? Ver diferenças detalhadas
+                         </button>
+                       </div>
                     </div>
                   </div>
                 </div>
