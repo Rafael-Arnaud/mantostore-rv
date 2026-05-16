@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import camisaTorcedorBg from "@/assets/camisa-modelo-torcedor.jpeg";
+import camisaJogadorBg from "@/assets/camisa-modelo-jogador.jpeg";
 
 const TORCEDOR_IMAGE = "https://cvbgrjauqjawrsyknhyj.supabase.co/storage/v1/object/public/files/uploads/v19tRZjP02cNnIkz2SGPbY7PlMu2/1777672802887-tnrt3-image.png";
 const JOGADOR_IMAGE = "https://cvbgrjauqjawrsyknhyj.supabase.co/storage/v1/object/public/files/uploads/v19tRZjP02cNnIkz2SGPbY7PlMu2/1777672810766-sghyf-image.png";
@@ -8,33 +10,24 @@ const versions = {
   torcedor: {
     label: "🏟️ Versão Torcedor",
     image: TORCEDOR_IMAGE,
+    background: camisaTorcedorBg,
     features: [
       { icon: "🛡️", title: "Escudo", description: "Bordado clássico e resistente." },
       { icon: "👕", title: "Modelagem", description: "Padrão/Reta (Ideal para o dia a dia)." },
       { icon: "🧵", title: "Tecido", description: "Confortável e durável." },
     ],
   },
-   jogador: {
-     label: "⚡ Versão Jogador",
-     image: JOGADOR_IMAGE,
-     bgLabel: "CAMISA MODELO JOGADOR",
-     features: [
-       { icon: "🛡️", title: "Escudo", description: "Emborrachado/Silkado (Mais leve, não incomoda no peito)." },
-       { icon: "👕", title: "Modelagem", description: "Slim Fit (Corte atlético, mais justo ao corpo)." },
-       { icon: "🧵", title: "Tecido", description: "Alta tecnologia, respirável e ultraleve (Feito para performance)." },
-     ],
-   },
-   torcedor: {
-     label: "🏟️ Versão Torcedor",
-     image: TORCEDOR_IMAGE,
-     bgLabel: "CAMISA MODELO TORCEDOR",
-     features: [
-       { icon: "🛡️", title: "Escudo", description: "Bordado clássico e resistente." },
-       { icon: "👕", title: "Modelagem", description: "Padrão/Reta (Ideal para o dia a dia)." },
-       { icon: "🧵", title: "Tecido", description: "Confortável e durável." },
-     ],
-   },
- };
+  jogador: {
+    label: "⚡ Versão Jogador",
+    image: JOGADOR_IMAGE,
+    background: camisaJogadorBg,
+    features: [
+      { icon: "🛡️", title: "Escudo", description: "Emborrachado/Silkado (Mais leve, não incomoda no peito)." },
+      { icon: "👕", title: "Modelagem", description: "Slim Fit (Corte atlético, mais justo ao corpo)." },
+      { icon: "🧵", title: "Tecido", description: "Alta tecnologia, respirável e ultraleve (Feito para performance)." },
+    ],
+  },
+};
 
  const ModelComparison = () => {
    const [activeVersion, setActiveVersion] = useState<"torcedor" | "jogador">("torcedor");
@@ -62,24 +55,19 @@ const versions = {
              }`}
              onClick={() => setActiveVersion(key as "torcedor" | "jogador")}
            >
-              <div className="relative aspect-[4/5] overflow-hidden flex items-center justify-center">
-                <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-20 overflow-hidden">
-                  <span className="text-4xl md:text-6xl font-heading font-black text-white/40 whitespace-nowrap rotate-[-35deg] uppercase tracking-tighter scale-150">
-                    {(version as any).bgLabel}
-                  </span>
-                </div>
-               <motion.img
-                 src={version.image}
-                 alt={version.label}
-                 animate={{ 
-                   scale: activeVersion === key ? 1.05 : 1,
-                 }}
-                 transition={{ 
-                   scale: { duration: 20, repeat: Infinity, repeatType: "reverse", ease: "linear" }
-                 }}
-                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-               />
-               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <motion.img
+                  src={version.background}
+                  alt={version.label}
+                  animate={{ 
+                    scale: activeVersion === key ? 1.05 : 1,
+                  }}
+                  transition={{ 
+                    scale: { duration: 20, repeat: Infinity, repeatType: "reverse", ease: "linear" }
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30" />
                
                <div className="absolute bottom-0 left-0 right-0 p-8">
                  <div className="flex items-center gap-3 mb-4">
