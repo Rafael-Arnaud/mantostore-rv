@@ -35,7 +35,7 @@ const HeroSection = ({ onRequestClick }: HeroSectionProps) => {
           >
             <Star size={14} className="text-primary" />
             <span className="font-body text-xs font-medium text-primary">Copa do Mundo 2026 — Novos mantos disponíveis</span>
-          </div>
+          </motion.div>
 
           <h1 className="mb-8 font-heading text-5xl font-black uppercase leading-[1.1] tracking-tighter md:text-7xl lg:text-8xl">
             <span className="text-foreground">Vista o </span>
