@@ -7,6 +7,7 @@ import ReviewsSection from "@/components/ReviewsSection";
 import RequestForm from "@/components/RequestForm";
 import Footer from "@/components/Footer";
 import ModelComparison from "@/components/ModelComparison";
+import PromoBanner from "@/components/PromoBanner";
 
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -98,6 +99,15 @@ const Index = () => {
           <HeroSection onRequestClick={() => handleOpenForm()} />
         
         <div className="space-y-8 md:space-y-16">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true, margin: "-100px" }}
+          >
+            <PromoBanner />
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
