@@ -7,7 +7,7 @@ interface HeroSectionProps {
 
 const HeroSection = ({ onRequestClick }: HeroSectionProps) => {
   return (
-    <section className="relative overflow-hidden py-20 md:py-32" id="início">
+    <section className="relative overflow-hidden py-24 md:py-40 min-h-[90vh] flex items-center" id="início">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
@@ -27,43 +27,42 @@ const HeroSection = ({ onRequestClick }: HeroSectionProps) => {
           transition={{ duration: 0.8 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-subtle bg-secondary px-4 py-1.5">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 backdrop-blur-sm"
+          >
             <Star size={14} className="text-primary" />
             <span className="font-body text-xs font-medium text-primary">Copa do Mundo 2026 — Novos mantos disponíveis</span>
-          </div>
+          </motion.div>
 
-          <h1 className="mb-6 font-heading text-4xl font-black uppercase leading-tight tracking-tight md:text-6xl lg:text-7xl">
+          <h1 className="mb-8 font-heading text-5xl font-black uppercase leading-[1.1] tracking-tighter md:text-7xl lg:text-8xl">
             <span className="text-foreground">Vista o </span>
             <span className="text-gradient-gold">Manto</span>
             <br />
             <span className="text-foreground">do seu Time</span>
           </h1>
 
-          <p className="mx-auto mb-10 max-w-xl font-body text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p className="mx-auto mb-12 max-w-2xl font-body text-lg leading-relaxed text-muted-foreground/80 md:text-xl">
             Camisas de futebol das melhores ligas do mundo. Brasileirão, LaLiga e seleções da Copa 2026 com qualidade premium.
           </p>
 
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="flex flex-col items-center justify-center gap-5 sm:flex-row">
             <motion.button
-              whileHover={{ scale: 1.03 }}
+              whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
               onClick={onRequestClick}
-              className="flex items-center gap-2 rounded-full bg-gradient-gold px-8 py-3.5 font-heading text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-[var(--shadow-gold)] transition-shadow hover:shadow-[0_4px_40px_hsl(43_65%_52%/0.35)]"
+              className="flex items-center gap-3 rounded-full bg-gradient-gold px-10 py-4 font-heading text-sm font-extrabold uppercase tracking-widest text-primary-foreground shadow-2xl shadow-primary/20 transition-all hover:shadow-primary/40"
             >
               <ShoppingBag size={18} />
               Solicitar Manto
             </motion.button>
             <a
               href="#camisas"
-              className="rounded-full border border-gold-subtle px-8 py-3.5 font-heading text-sm font-bold uppercase tracking-wider text-primary transition-colors hover:border-primary hover:bg-primary/5"
+              className="rounded-full border border-white/10 bg-white/5 backdrop-blur-md px-10 py-4 font-heading text-sm font-extrabold uppercase tracking-widest text-foreground transition-all hover:bg-white/10 hover:border-white/20"
             >
               Ver Coleção
-            </a>
-            <a
-              href="#avaliacoes"
-              className="rounded-full border border-gold-subtle px-8 py-3.5 font-heading text-sm font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary hover:text-primary hover:bg-primary/5"
-            >
-              Avaliações
             </a>
           </div>
 

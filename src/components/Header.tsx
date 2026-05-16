@@ -15,7 +15,7 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-gold-subtle bg-background/95 backdrop-blur-md">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-xl transition-all duration-300">
       <div className="container flex h-16 items-center justify-between gap-4 md:h-20">
         <div 
           onClick={() => {
@@ -34,7 +34,7 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
           <div className="relative w-full max-w-md">
             <input
               type="text"
-              className="w-full rounded-full bg-secondary/50 border border-gold-subtle/30 px-10 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/50"
+              className="w-full rounded-full bg-white/5 border border-white/10 px-10 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:bg-white/10 transition-all"
               placeholder="Buscar camisas..."
               value={searchQuery}
               onChange={(e) => {
@@ -74,7 +74,7 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
           </a>
           <button
             onClick={onRequestClick}
-            className="hidden rounded-full bg-gradient-gold px-4 py-2 font-heading text-[10px] font-bold uppercase tracking-wider text-primary-foreground transition-all hover:shadow-[var(--shadow-gold)] sm:block md:px-5 md:text-xs"
+            className="hidden rounded-full bg-gradient-gold px-6 py-2.5 font-heading text-[10px] font-extrabold uppercase tracking-widest text-primary-foreground transition-all hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-0.5 sm:block md:text-xs"
           >
             Solicitar Manto
           </button>

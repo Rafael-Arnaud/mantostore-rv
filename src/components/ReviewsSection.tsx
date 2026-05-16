@@ -40,7 +40,7 @@ const reviews = [
 
 const ReviewsSection = () => {
   return (
-    <section className="py-16 md:py-24 bg-secondary/30" id="avaliacoes">
+    <section className="py-24 md:py-32 bg-black/40 backdrop-blur-sm" id="avaliacoes">
       <div className="container px-4">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -48,8 +48,8 @@ const ReviewsSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="font-heading text-3xl md:text-4xl font-black uppercase text-foreground mb-4">
-            <span className="text-gradient-gold">Avaliações</span> dos Clientes
+          <h2 className="font-heading text-4xl md:text-6xl font-black uppercase text-foreground mb-6 tracking-tighter">
+            <span className="text-gradient-gold">Voz</span> da Torcida
           </h2>
           <div className="flex items-center justify-center gap-2 mb-2">
             <div className="flex">
@@ -71,7 +71,7 @@ const ReviewsSection = () => {
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
             >
-              <Card className="h-full border-gold-subtle/30 bg-card hover:border-primary/50 transition-colors">
+              <Card className="h-full border-white/5 bg-[#1A1A1A] hover:border-primary/40 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1 rounded-2xl">
                 <CardHeader className="flex flex-row items-center gap-4 pb-2">
                   <Avatar className="h-10 w-10 border border-primary/20">
                     <AvatarFallback className="bg-primary/10 text-primary font-bold">{review.avatar}</AvatarFallback>
