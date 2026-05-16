@@ -114,6 +114,15 @@ interface ProductGridProps {
               {cat.emoji} {cat.label}
             </button>
           ))}
+          <button
+            onClick={() => {
+              const el = document.getElementById("comparacao");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="rounded-full px-6 py-2.5 font-heading text-xs font-bold uppercase tracking-wider transition-all border border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground"
+          >
+            ⚖️ Diferença de Modelos
+          </button>
         </div>
 
         {/* Grid */}
