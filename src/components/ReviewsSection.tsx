@@ -71,7 +71,7 @@ const ReviewsSection = () => {
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
             >
-              <Card className="h-full border-gold-subtle/30 bg-card hover:border-primary/50 transition-colors">
+              <Card className="h-full border-gold-subtle/30 bg-card hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
                 <CardHeader className="flex flex-row items-center gap-4 pb-2">
                   <Avatar className="h-10 w-10 border border-primary/20">
                     <AvatarFallback className="bg-primary/10 text-primary font-bold">{review.avatar}</AvatarFallback>

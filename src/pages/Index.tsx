@@ -93,7 +93,13 @@ const Index = () => {
         transition={{ duration: 1 }}
         className="relative z-10"
       >
-        <Header onSearch={setSearchQuery} onRequestClick={() => handleOpenForm()} />
+        <motion.div
+          initial={{ y: -100, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <Header onSearch={setSearchQuery} onRequestClick={() => handleOpenForm()} />
+        </motion.div>
         <div className="pt-16 md:pt-20">
           <HeroSection onRequestClick={() => handleOpenForm()} />
         

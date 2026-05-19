@@ -68,18 +68,28 @@ const HeroSection = ({ onRequestClick }: HeroSectionProps) => {
           </div>
 
           {/* Stats */}
-          <div className="mt-16 grid grid-cols-3 gap-6 border-t border-gold-subtle pt-8">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.7, duration: 1 }}
+            className="mt-16 grid grid-cols-3 gap-6 border-t border-gold-subtle pt-8"
+          >
             {[
               { value: "1.200+", label: "Modelos" },
               { value: "50+", label: "Times" },
               { value: "4.9★", label: "Avaliação" },
-            ].map((stat) => (
-              <div key={stat.label}>
+            ].map((stat, idx) => (
+              <motion.div 
+                key={stat.label}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.8 + (idx * 0.1), duration: 0.5 }}
+              >
                 <div className="font-heading text-2xl font-bold text-primary md:text-3xl">{stat.value}</div>
                 <div className="font-body text-xs text-muted-foreground md:text-sm">{stat.label}</div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
