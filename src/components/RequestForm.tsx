@@ -271,7 +271,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                         }`}
                       >
                         <span className="block font-heading text-lg font-bold">SIM</span>
-                        <span className="text-xs text-muted-foreground">+ R$ 20,00</span>
+                        <span className="text-xs text-muted-foreground">+ R$ 35,00</span>
                       </button>
                       <button
                         onClick={() => {
