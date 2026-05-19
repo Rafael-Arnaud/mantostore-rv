@@ -23,27 +23,48 @@ const HeroSection = ({ onRequestClick }: HeroSectionProps) => {
       <div className="container relative">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-subtle bg-secondary px-4 py-1.5">
-            <Star size={14} className="text-primary" />
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-subtle bg-secondary px-4 py-1.5"
+          >
+            <Star size={14} className="text-primary animate-pulse" />
             <span className="font-body text-xs font-medium text-primary">Copa do Mundo 2026 — Novos mantos disponíveis</span>
-          </div>
+          </motion.div>
 
-          <h1 className="mb-6 font-heading text-4xl font-black uppercase leading-tight tracking-tight md:text-6xl lg:text-7xl">
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="mb-6 font-heading text-4xl font-black uppercase leading-tight tracking-tight md:text-6xl lg:text-7xl"
+          >
             <span className="text-foreground">Vista o </span>
             <span className="text-gradient-gold">Manto</span>
             <br />
             <span className="text-foreground">do seu Time</span>
-          </h1>
+          </motion.h1>
 
-          <p className="mx-auto mb-10 max-w-xl font-body text-base leading-relaxed text-muted-foreground md:text-lg">
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="mx-auto mb-10 max-w-xl font-body text-base leading-relaxed text-muted-foreground md:text-lg"
+          >
             Camisas de futebol das melhores ligas do mundo. Brasileirão, LaLiga e seleções da Copa 2026 com qualidade premium.
-          </p>
+          </motion.p>
 
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="flex flex-col items-center justify-center gap-4 sm:flex-row"
+          >
             <motion.button
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -65,21 +86,31 @@ const HeroSection = ({ onRequestClick }: HeroSectionProps) => {
             >
               Avaliações
             </a>
-          </div>
+          </motion.div>
 
           {/* Stats */}
-          <div className="mt-16 grid grid-cols-3 gap-6 border-t border-gold-subtle pt-8">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.7, duration: 1 }}
+            className="mt-16 grid grid-cols-3 gap-6 border-t border-gold-subtle pt-8"
+          >
             {[
               { value: "1.200+", label: "Modelos" },
               { value: "50+", label: "Times" },
               { value: "4.9★", label: "Avaliação" },
-            ].map((stat) => (
-              <div key={stat.label}>
+            ].map((stat, idx) => (
+              <motion.div 
+                key={stat.label}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.8 + (idx * 0.1), duration: 0.5 }}
+              >
                 <div className="font-heading text-2xl font-bold text-primary md:text-3xl">{stat.value}</div>
                 <div className="font-body text-xs text-muted-foreground md:text-sm">{stat.label}</div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
