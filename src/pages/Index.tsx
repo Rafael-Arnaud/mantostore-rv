@@ -7,6 +7,7 @@ import ReviewsSection from "@/components/ReviewsSection";
 import RequestForm from "@/components/RequestForm";
 import Footer from "@/components/Footer";
 import ModelComparison from "@/components/ModelComparison";
+import SizesSection from "@/components/SizesSection";
 
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -121,6 +122,8 @@ const Index = () => {
           >
             <ModelComparison />
           </motion.div>
+
+          <SizesSection />
 
           <ReviewsSection />
         </div>
