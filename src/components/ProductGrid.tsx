@@ -54,21 +54,57 @@ interface ProductGridProps {
      return cats;
    }, [products]);
  
-   const filteredShirts = useMemo(() => {
-     let shirts = products;
-     
-     if (activeCategory !== "todas") {
-       shirts = shirts.filter(s => s.competition === activeCategory);
-     }
- 
-     if (!searchQuery) return shirts;
-     
-     const q = searchQuery.toLowerCase();
-     return shirts.filter((s) => {
-       const name = (s.team || s.title || "").toLowerCase();
-       return name.includes(q) || s.competition?.toLowerCase().includes(q);
-     });
-   }, [activeCategory, searchQuery, products]);
+  const filteredShirts = useMemo(() => {
+    let shirts = products;
+    
+    if (activeCategory !== "todas") {
+      shirts = shirts.filter(s => s.competition === activeCategory);
+    }
+
+    if (!searchQuery) return shirts;
+    
+    // Search normalization and mapping
+    const normalizeQuery = (query: string) => {
+      let q = query.toLowerCase().trim();
+      
+      // Mapping common terms
+      const mappings: Record<string, string> = {
+        "brasil": "brazil",
+        "espanha": "spain",
+        "alemanha": "germany",
+        "frança": "france",
+        "itália": "italy",
+        "inglaterra": "england",
+        "japão": "japan",
+        "holanda": "netherlands",
+        "bélgica": "belgium",
+        "suécia": "sweden"
+      };
+
+      // Check for exact mapping or replace in string
+      Object.entries(mappings).forEach(([key, value]) => {
+        if (q.includes(key)) {
+          q = q.replace(new RegExp(key, 'g'), value);
+        }
+      });
+
+      return q;
+    };
+
+    const q = normalizeQuery(searchQuery);
+    
+    return shirts.filter((s) => {
+      const name = (s.team || s.title || "").toLowerCase();
+      const competition = (s.competition || "").toLowerCase();
+      const imageUrl = (s.image || "").toLowerCase();
+      
+      return (
+        name.includes(q) || 
+        competition.includes(q) || 
+        imageUrl.includes(q)
+      );
+    });
+  }, [activeCategory, searchQuery, products]);
 
   useEffect(() => {
     setVisibleCount(20);
