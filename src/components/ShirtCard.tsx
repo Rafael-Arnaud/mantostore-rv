@@ -16,7 +16,7 @@ import { motion, AnimatePresence } from "framer-motion";
 interface ShirtCardProps {
   shirt: Shirt;
   index: number;
-  onRequestClick: (productName: string, year?: string) => void;
+  onRequestClick: (productName: string, year?: string, imageUrl?: string) => void;
 }
 
 const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
@@ -84,7 +84,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
                {formattedPrice}
             </span>
             <button
-               onClick={() => onRequestClick(shirtName, shirt.year)}
+               onClick={() => onRequestClick(shirtName, shirt.year, imageUrl)}
               className="flex items-center gap-1.5 rounded-full border border-primary bg-transparent px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
             >
               <ShoppingBag size={12} />

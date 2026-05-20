@@ -5,7 +5,7 @@ import { X, ShoppingBag } from "lucide-react";
 interface RequestFormProps {
   open: boolean;
   onClose: () => void;
-  initialProduct?: { name: string; year?: string };
+  initialProduct?: { name: string; year?: string; imageUrl?: string };
 }
 
 const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
@@ -19,6 +19,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
     personalizar: null as "sim" | "não" | null,
     nome: "",
     numero: "",
+    imageUrl: initialProduct?.imageUrl || "",
   });
 
   useEffect(() => {
@@ -34,6 +35,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
         personalizar: null,
         nome: "",
         numero: "",
+        imageUrl: initialProduct?.imageUrl || "",
       });
     }
   }, [open, initialProduct]);
@@ -55,13 +57,17 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
       ? `Sim (Nome: ${formData.nome}, Número: ${formData.numero})`
       : "Não";
     
-    const msg = `Olá! Tenho interesse em um manto:\n\n` +
+    let msg = `Olá! Tenho interesse em um manto:\n\n` +
       `Manto: ${formData.manto}\n` +
       `Ano: ${formData.ano}\n` +
       `Versão: ${formData.versao}\n` +
       `Gênero: ${formData.genero}\n` +
       `Tamanho: ${formData.tamanho}\n` +
       `Personalização: ${personalizacaoStr}`;
+
+    if (formData.imageUrl) {
+      msg += `\n\nImagem do produto: ${formData.imageUrl}`;
+    }
     
     const whatsappUrl = `https://wa.me/558185402833?text=${encodeURIComponent(msg)}`;
     

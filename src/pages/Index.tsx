@@ -12,7 +12,7 @@ import SizesSection from "@/components/SizesSection";
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [formOpen, setFormOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<{ name: string; year?: string } | undefined>();
+  const [selectedProduct, setSelectedProduct] = useState<{ name: string; year?: string; imageUrl?: string } | undefined>();
 
   const { scrollYProgress } = useScroll();
   const smoothY = useSpring(scrollYProgress, {
@@ -24,9 +24,9 @@ const Index = () => {
   const spotlightY = useTransform(smoothY, [0, 1], ["-10%", "80%"]);
   const spotlightOpacity = useTransform(smoothY, [0, 0.2, 0.8, 1], [0.4, 0.6, 0.6, 0.4]);
 
-  const handleOpenForm = useCallback((productName?: string, year?: string) => {
+  const handleOpenForm = useCallback((productName?: string, year?: string, imageUrl?: string) => {
     if (productName) {
-      setSelectedProduct({ name: productName, year });
+      setSelectedProduct({ name: productName, year, imageUrl });
     } else {
       setSelectedProduct(undefined);
     }
