@@ -78,7 +78,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
           <h3 className="line-clamp-2 font-heading text-sm font-semibold leading-tight text-foreground">
              {shirtName}
           </h3>
-          <p className="font-body text-xs text-muted-foreground">{shirt.year}</p>
+          
           <div className="mt-1 flex items-center justify-between">
             <span className="font-heading text-lg font-bold text-primary">
                {formattedPrice}
@@ -137,7 +137,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
               <h3 className="font-heading text-xl font-bold text-white md:text-2xl">
                  {shirtName}
               </h3>
-              <p className="font-body text-gold-subtle">{shirt.year}</p>
+              
             </motion.div>
           </motion.div>
         )}

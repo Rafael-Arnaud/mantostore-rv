@@ -12,7 +12,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     manto: initialProduct?.name || "",
-    ano: initialProduct?.year || "",
+    ano: initialProduct?.year || "2026",
     versao: "" as "Jogador" | "Torcedor" | "",
     genero: "" as "Masculino" | "Feminino" | "",
     tamanho: "",
@@ -28,7 +28,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
       const isRetro = initialProduct?.name?.toLowerCase().includes("retro");
       setFormData({
         manto: initialProduct?.name || "",
-        ano: initialProduct?.year || "",
+        ano: initialProduct?.year || "2026",
         versao: isRetro ? "Torcedor" : "",
         genero: "",
         tamanho: "",
