@@ -12,7 +12,7 @@ import ShirtCard from "./ShirtCard";
 
 interface ProductGridProps {
   searchQuery: string;
-  onRequestClick: (productName: string, year?: string) => void;
+  onRequestClick: (productName: string, year?: string, imageUrl?: string) => void;
 }
 
  const ProductGrid = ({ searchQuery, onRequestClick }: ProductGridProps) => {
