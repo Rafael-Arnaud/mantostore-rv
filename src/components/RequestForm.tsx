@@ -14,6 +14,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
     manto: initialProduct?.name || "",
     ano: initialProduct?.year || "",
     versao: "" as "Jogador" | "Torcedor" | "",
+    genero: "" as "Masculino" | "Feminino" | "",
     tamanho: "",
     personalizar: null as "sim" | "não" | null,
     nome: "",
@@ -28,6 +29,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
         manto: initialProduct?.name || "",
         ano: initialProduct?.year || "",
         versao: isRetro ? "Torcedor" : "",
+        genero: "",
         tamanho: "",
         personalizar: null,
         nome: "",
@@ -57,6 +59,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
       `Manto: ${formData.manto}\n` +
       `Ano: ${formData.ano}\n` +
       `Versão: ${formData.versao}\n` +
+      `Gênero: ${formData.genero}\n` +
       `Tamanho: ${formData.tamanho}\n` +
       `Personalização: ${personalizacaoStr}`;
     
@@ -72,8 +75,6 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   };
 
   const nextStep = () => {
-    const isRetro = formData.manto.toLowerCase().includes("retro");
-    
     if (step === 1) {
       setStep(2);
     } else if (step === 2) {
@@ -81,10 +82,12 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
     } else if (step === 3) {
       setStep(4);
     } else if (step === 4) {
+      setStep(5);
+    } else if (step === 5) {
       if (formData.personalizar === "não") {
-        setStep(6);
+        setStep(7);
       } else {
-        setStep(5);
+        setStep(6);
       }
     } else {
       setStep(step + 1);
@@ -96,8 +99,8 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
 
     if (step === 3 && isRetro) {
       setStep(1);
-    } else if (step === 6 && formData.personalizar === "não") {
-      setStep(4);
+    } else if (step === 7 && formData.personalizar === "não") {
+      setStep(5);
     } else {
       setStep(step - 1);
     }
@@ -132,7 +135,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
 
             {/* Progress */}
             <div className="flex gap-1.5 px-6 pt-4">
-              {[1, 2, 3, 4, 5, 6].map((s) => (
+              {[1, 2, 3, 4, 5, 6, 7].map((s) => (
                 <div
                   key={s}
                   className={`h-1 flex-1 rounded-full transition-colors ${
@@ -230,11 +233,52 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
               {step === 3 && (
                 <div className="flex flex-col gap-4">
                   <div>
+                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground text-center">
+                      Qual o gênero do manto?
+                    </label>
+                    <div className="flex gap-4 pt-2">
+                      <button
+                        onClick={() => {
+                          setFormData({ ...formData, genero: "Masculino" });
+                          setStep(4);
+                        }}
+                        className={`flex-1 rounded-xl border p-6 text-center transition-all ${
+                          formData.genero === "Masculino"
+                            ? "border-primary bg-primary/10 text-primary"
+                            : "border-gold-subtle hover:border-primary"
+                        }`}
+                      >
+                        <span className="block font-heading text-lg font-bold">MASCULINO</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          setFormData({ ...formData, genero: "Feminino" });
+                          setStep(4);
+                        }}
+                        className={`flex-1 rounded-xl border p-6 text-center transition-all ${
+                          formData.genero === "Feminino"
+                            ? "border-primary bg-primary/10 text-primary"
+                            : "border-gold-subtle hover:border-primary"
+                        }`}
+                      >
+                        <span className="block font-heading text-lg font-bold">FEMININO</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {step === 4 && (
+                <div className="flex flex-col gap-4">
+                  <div>
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Tamanho
+                      Tamanho ({formData.genero})
                     </label>
                     <div className="grid grid-cols-3 gap-2">
-                      {["P", "M", "G", "GG", "XGG", "Infantil"].map((t) => (
+                      {(formData.genero === "Feminino" 
+                        ? ["P", "M", "G", "GG"] 
+                        : ["P", "M", "G", "GG", "XGG", "Infantil"]
+                      ).map((t) => (
                         <button
                           key={t}
                           onClick={() => setFormData({ ...formData, tamanho: t })}
@@ -252,7 +296,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                 </div>
               )}
 
-              {step === 4 && (
+              {step === 5 && (
                 <div className="flex flex-col gap-4">
                   <div>
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground text-center">
@@ -262,7 +306,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                       <button
                         onClick={() => {
                           setFormData({ ...formData, personalizar: "sim" });
-                          nextStep();
+                          setStep(6);
                         }}
                         className={`flex-1 rounded-xl border p-6 text-center transition-all ${
                           formData.personalizar === "sim"
@@ -276,7 +320,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                       <button
                         onClick={() => {
                           setFormData({ ...formData, personalizar: "não", nome: "", numero: "" });
-                          setStep(6);
+                          setStep(7);
                         }}
                         className={`flex-1 rounded-xl border p-6 text-center transition-all ${
                           formData.personalizar === "não"
@@ -292,7 +336,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                 </div>
               )}
 
-              {step === 5 && (
+              {step === 6 && (
                 <div className="flex flex-col gap-4">
                   <div>
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -321,7 +365,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                 </div>
               )}
 
-              {step === 6 && (
+              {step === 7 && (
                 <div className="flex flex-col gap-4">
                   <div className="rounded-lg border border-gold-subtle bg-background p-4">
                     <h4 className="mb-2 font-heading text-sm font-bold text-foreground">Resumo do seu Manto</h4>
@@ -329,6 +373,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                       <p>Manto: <span className="text-foreground">{formData.manto || "—"}</span></p>
                       <p>Ano: <span className="text-foreground">{formData.ano || "—"}</span></p>
                       <p>Versão: <span className="text-foreground">{formData.versao || "—"}</span></p>
+                      <p>Gênero: <span className="text-foreground">{formData.genero || "—"}</span></p>
                       <p>Tamanho: <span className="text-foreground">{formData.tamanho || "—"}</span></p>
                       <p>Personalização: <span className="text-foreground">
                         {formData.personalizar === "sim" 
@@ -353,11 +398,11 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                   Voltar
                 </button>
               )}
-              {step < 6 ? (
-                (step !== 2 && step !== 4) && (
+              {step < 7 ? (
+                (step !== 2 && step !== 3 && step !== 5) && (
                   <button
                     onClick={nextStep}
-                    disabled={(step === 1 && (!formData.manto || !formData.ano)) || (step === 3 && !formData.tamanho) || (step === 5 && (!formData.nome || !formData.numero))}
+                    disabled={(step === 1 && (!formData.manto || !formData.ano)) || (step === 4 && !formData.tamanho) || (step === 6 && (!formData.nome || !formData.numero))}
                     className="flex-1 rounded-full bg-gradient-gold py-3 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50"
                   >
                     Próximo
